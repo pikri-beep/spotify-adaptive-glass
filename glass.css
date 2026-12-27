@@ -11,6 +11,9 @@
  --ag-face:radial-gradient(105px 62px at var(--gx,22%) var(--gy,0%),#ffffff32,transparent),linear-gradient(156deg,#ffffff1e,transparent 55%,#b9dfff14),#05112255;
  --ag-p-face:linear-gradient(180deg,#ffffff28,transparent 44%,#08112412 70%,#c6eaff1c),linear-gradient(126deg,#ffffff20,transparent 39%,#a2deff10),#09152763;
  --ag-p-edge:inset 0 1px 0 #ffffff9e,inset 0 -1px 0 #ceeeff59,inset 1px 0 #ffffff35,inset -1px 0 #b4e4ff33,0 3px 7px #01081529;
+ --ag-liq-blur:blur(30px) saturate(235%) brightness(1.20) contrast(1.05);
+ --ag-liq-fill:radial-gradient(155px 88px at var(--hx,50%) var(--hy,50%),rgba(255,255,255,.36) 0%,rgba(174,238,255,.16) 44%,rgba(116,204,255,.04) 72%,transparent 100%),linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,.05) 36%,transparent 52%,rgba(154,228,255,.13) 100%),linear-gradient(148deg,rgba(255,255,255,.16) 0%,transparent 48%,rgba(10,22,46,.12) 76%,rgba(164,232,255,.14) 100%);
+ --ag-liq-rim:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(154,232,255,.46),inset 1px 0 0 rgba(255,244,232,.28),inset -1px 0 0 rgba(156,232,255,.32),inset 0 0 20px rgba(196,242,255,.15),0 6px 20px rgba(2,10,26,.26),0 1px 4px rgba(0,0,0,.16);
 }
 
 /* Fallback CSS backdrop layers (hidden automatically once pre-blurred GPU canvas is active) */
@@ -72,7 +75,9 @@
  --background-base:transparent!important;
  box-shadow:var(--ag-p-edge),0 9px 23px #0003!important;
 }
-.R1kU6b2KxZc8FWfbYf3m{isolation:isolate}
+/* Stacking context via z-index (NOT isolation:isolate!) so hover backdrop-filter pierces through Home & Queue to melt the album art behind! */
+.R1kU6b2KxZc8FWfbYf3m{isolation:auto!important;z-index:1}
+.s8fIIxwITjOk1aFOxhPv,.PsxH0Uho1LFACNBHhc9c{isolation:auto!important}
 .XvuTwlgQRqJ5NnVLN9ZH {
  position:relative;padding-inline:9px;border-radius:30px!important;margin:0 4px 3px;align-self:center;
  background:linear-gradient(171deg,#ffffff36,transparent 35%,#ffffff0e 82%,#ffffff24),#070e1ea6!important;
@@ -90,8 +95,8 @@
 .XvuTwlgQRqJ5NnVLN9ZH.ag-p [data-testid="control-button-playpause"] {
  box-shadow:inset 0 -3px 5px #778aa754,0 0 0 3px #ffffff2b,0 0 0 4px #ffffff70,0 3px 10px #0004!important;
 }
-[data-testid="tracklist-row"]{border-radius:12px!important;transition:background-color .18s ease}
-[data-testid="tracklist-row"]:hover{background-color:#ffffff19!important;box-shadow:inset 0 1px #ffffff24}
+[data-testid="tracklist-row"]{border-radius:13px!important;transition:background-color .2s ease,box-shadow .2s ease}
+[data-testid="tracklist-row"]:hover{background:var(--ag-liq-fill)!important;background-color:rgba(205,236,255,.07)!important;backdrop-filter:var(--ag-liq-blur)!important;box-shadow:var(--ag-liq-rim)!important}
 .CuJVJfCsjqfRa4x0iXiz {background-color:#ffffff18!important;box-shadow:inset 0 1px 1px #ffffff38!important}
 
 :is(.yQCyOSVcMCen_NJKPHB6,.s8fIIxwITjOk1aFOxhPv) :is(div,section,aside,nav,header):not([role=dialog]) {--background-base:transparent!important}
@@ -108,9 +113,13 @@
 .CcRlyOo0u4fhd31I7iZq{
  --ag-face:var(--ag-p-face);--ag-edge:var(--ag-p-edge);
  border-radius:14px!important;background:var(--ag-face)!important;
- box-shadow:var(--ag-edge);transition:box-shadow .2s ease!important
+ box-shadow:var(--ag-edge);transition:box-shadow .22s ease!important
 }
-.CcRlyOo0u4fhd31I7iZq:hover{box-shadow:var(--ag-edge),inset 0 0 0 100px #ffffff16}
+.CcRlyOo0u4fhd31I7iZq:hover{
+ background:var(--ag-liq-fill),var(--ag-p-face)!important;
+ backdrop-filter:var(--ag-liq-blur)!important;
+ box-shadow:var(--ag-liq-rim)!important;
+}
 .Ho539Cb0LwVdYEIDfHCW{--background-elevated-base:transparent;--background-elevated-highlight:#ffffff21}
 .Ho539Cb0LwVdYEIDfHCW.ag-p,#glassLights.ag-p,#glassMenu.ag-p{--ag-face:var(--ag-p-face);--ag-edge:var(--ag-p-edge)}
 .Ho539Cb0LwVdYEIDfHCW :is(button,a[role=button],.tJNs6e3G6zxX78DnJY6T,.ws7Ot73sFktQB_mQQuAs):not(.omD8s8p6eZSUsYOOzg1S *):not([role=menuitem]),.omD8s8p6eZSUsYOOzg1S .HjhfYctuyJyRErCyCXA3{
@@ -201,7 +210,7 @@
 #glassMenu:hover{background:#ffffff27}
 #glassMenu[hidden],:fullscreen #glassMenu{display:none}
 [data-testid="playlist-page"] [data-testid="playlist-image"] img,[data-testid="entity-image"] img{border-radius:16px}
-[data-testid="playlist-page"] [role="row"]:hover{background-color:#ffffff14!important;border-radius:12px}
+[data-testid="playlist-page"] [role="row"]:hover{background:var(--ag-liq-fill)!important;background-color:rgba(205,236,255,.06)!important;backdrop-filter:var(--ag-liq-blur)!important;box-shadow:var(--ag-liq-rim)!important;border-radius:13px}
 [data-testid="playlist-page"] [role="columnheader"]{text-shadow:0 1px 3px #0005}
 [data-testid="now-playing-widget"] img{border-radius:14px!important}
 @media(max-width:980px){#glassLights{padding-inline:5px;right:7px}#glassLights button{width:26px}}
@@ -210,7 +219,7 @@
  mask-image:linear-gradient(#000c 0%,#0008 45%,transparent 100%)!important;
 }
 
-.s8fIIxwITjOk1aFOxhPv>div:not([class*="overlay"]),.bLE7pmdHAcfP2vSBDXgw{clip-path:inset(0 round 21px)}
+.s8fIIxwITjOk1aFOxhPv>div:not([class*="overlay"]),.bLE7pmdHAcfP2vSBDXgw{overflow:clip;border-radius:21px}
 .yUjdM2oRRn7kw8tR1rqV,.s8fIIxwITjOk1aFOxhPv [data-testid="artist-card"]{--section-background-base:#ffffff0f!important;background-color:#ffffff0c!important;border-radius:17px!important;box-shadow:inset 0 1px 1px #fff4,inset 0 0 0 1px #ffffff19}
 .r8bczAWCEgb9_L0iyIcc,.IfBZ5VdI_2nwDMl4H6Yh,.hbNOZbHD3bPL3OcHQWNn,.uP1rcUSIWCFaOZaoH0ZG{
  mask-image:linear-gradient(#0009,transparent)!important;--color-to:transparent!important
@@ -312,6 +321,83 @@
 .yQCyOSVcMCen_NJKPHB6.ag-rim-settle>.ag-rim::after{opacity:0!important;transform:translate3d(var(--shine,0px),0,0) scaleX(.42)!important}
 .yQCyOSVcMCen_NJKPHB6.ag-morph-over{z-index:9!important}
 
+/* Extra-Liquid Frosted Glass Hover (ONLY on :hover -> 0 resting change, deeper blur than background, wet caustic refraction!) */
+:is(.e-101111-legacy-box--interactive,.e-101111-legacy-box--tinted.e-101111-legacy-box--interactive,.e-101111-legacy-box--elevated.e-101111-legacy-box--interactive,.e-101111-legacy-box--hover-custom.e-101111-legacy-box--interactive):not(.e-101111-legacy-box--contrasting):not([aria-disabled="true"]):not([disabled]):hover::after{
+ background:var(--ag-liq-fill)!important;
+ background-color:rgba(205,236,255,.07)!important;
+ backdrop-filter:var(--ag-liq-blur)!important;
+ box-shadow:var(--ag-liq-rim)!important;
+ border-radius:14px!important;
+}
+:is(.e-101111-legacy-box--interactive,.e-101111-legacy-box--tinted.e-101111-legacy-box--interactive,.e-101111-legacy-box--elevated.e-101111-legacy-box--interactive):not(.e-101111-legacy-box--contrasting):not([aria-disabled="true"]):not([disabled]):active::after{
+ background:var(--ag-liq-fill)!important;
+ background-color:rgba(185,228,255,.11)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(154,232,255,.34),inset 0 0 12px rgba(192,240,255,.14)!important;
+}
+.e-101111-list-row--interactive:hover,
+.e-101111-list-row--interactive[data-hovered],
+.iO1nWrndFrd3tfsctZuX:hover,
+._SQhMlB19pObg9TDyK4g:hover,
+.e-101111-table-row--hoverable:hover,
+.ofahUhwV8VMlglXFA3hw:hover,
+.rqIE54ftKiPs6OMN00nk:hover,
+.Rz4XlPJGg_g0OYjgQEQg:hover,
+.yYoEkTVmdosHiWrUhOMF:hover,
+.xjisOj0DCv5E58MbYwbU:hover,
+.UzOzxANPmKNRs5YtikCH:hover,
+.gQZ7_Fo8dI0_kP1_UK4V:hover{
+ background:var(--ag-liq-fill)!important;
+ background-color:rgba(205,236,255,.07)!important;
+ backdrop-filter:var(--ag-liq-blur)!important;
+ box-shadow:var(--ag-liq-rim)!important;
+ border-radius:14px!important;
+}
+.yVjSGJ5s0xhhBUOwRa91:hover>div:first-child:not([data-testid="tracklist-row"]){
+ background:transparent!important;
+}
+.iO1nWrndFrd3tfsctZuX:focus-within:not(:hover),.ofahUhwV8VMlglXFA3hw:focus-within:not(:hover),.rqIE54ftKiPs6OMN00nk:focus-within:not(:hover){
+ background:rgba(205,236,255,.07)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.26)!important;
+ border-radius:14px!important;
+}
+.e-101111-legacy-chip:hover>.e-101111-legacy-chip__inner,
+.e-101111-chip-clear:hover{
+ background:var(--ag-liq-fill)!important;
+ background-color:rgba(205,236,255,.10)!important;
+ backdrop-filter:blur(22px) saturate(215%) brightness(1.16)!important;
+ box-shadow:var(--ag-liq-rim)!important;
+}
+[role="menuitem"]:hover,
+.e-101111-dropdown-link:hover,
+.ATzSlFakPhgCcp6m2wgQ [role="option"]:is(:hover,[aria-selected="true"]){
+ background:var(--ag-liq-fill)!important;
+ background-color:rgba(205,236,255,.08)!important;
+ backdrop-filter:blur(22px) saturate(210%) brightness(1.15)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -1px 0 rgba(154,232,255,.38),inset 0 0 14px rgba(192,240,255,.12),0 4px 14px rgba(2,10,26,.22)!important;
+}
+
+/* Disable hover backdrop-filter during active morphs / ViewTransitions so GPU stays 100% dedicated to motion! */
+:is(html[data-transition],.yQCyOSVcMCen_NJKPHB6.ag-morphing,.R1kU6b2KxZc8FWfbYf3m.ag-home-reflow) :is(
+ .e-101111-legacy-box--interactive::after,
+ .e-101111-list-row--interactive,
+ .iO1nWrndFrd3tfsctZuX,
+ ._SQhMlB19pObg9TDyK4g,
+ [data-testid="tracklist-row"],
+ [data-testid="playlist-page"] [role="row"],
+ .CcRlyOo0u4fhd31I7iZq,
+ .e-101111-legacy-chip__inner,
+ [role="menuitem"],
+ .e-101111-dropdown-link,
+ .ATzSlFakPhgCcp6m2wgQ [role="option"]
+){
+ backdrop-filter:none!important;
+}
+
+/* Pause competing per-card transitions inside Home while Library expands/collapses so grid reflow never jitters! */
+.R1kU6b2KxZc8FWfbYf3m.ag-home-reflow :is(.CcRlyOo0u4fhd31I7iZq,.e-101111-legacy-box--interactive,.e-101111-legacy-box--interactive::after,[data-encore-id="card"],.e-101111-list-row--interactive){
+ transition:none!important;
+}
+
 /* Offscreen Home shelves deferral & covered guard */
 [data-testid="home-page"] section{
  content-visibility:auto;contain-intrinsic-block-size:auto 248px;
@@ -321,7 +407,8 @@
 
 /* FIX Spotify native bugs:
    1) Queue header action collides with Cinema actions view-transition-name
-   2) When Queue / non-NPV right panel is already open, fit Lyrics immediately on frame 0 (no wide-then-shrink snap!) */
+   2) When Queue / non-NPV right panel is already open, fit Lyrics immediately on frame 0 (no wide-then-shrink snap!)
+   3) cinema-npv stacks old + new semi-transparent glass snapshots (animation:none) -> 86% dark flash for 410ms; hide redundant old! */
 [data-transition=cinema-npv] .O0MZSUp_yexnPKPQJupJ .peLxIHMXOQ6CXzBCX8kP,
 [data-transition=cinema-library-npv] .O0MZSUp_yexnPKPQJupJ .peLxIHMXOQ6CXzBCX8kP{
  view-transition-name:none!important;
@@ -329,6 +416,16 @@
 .LiEjwLua6RNBCvlysAT2:is(.ag-rs-pinned,[data-ag-rs-pinned="1"]):not(:fullscreen) .WDGCR4wjBcw7jSoDr1ei:not(.gwmQJP2wPRnMsoUr4qTs){
  --cinema-mode-right-sidebar-open:1;
  grid-area:left-sidebar/left-sidebar/main-view/main-view;
+}
+html[data-transition="cinema-npv"]::view-transition-old(left-sidebar-grid),
+html:is([data-transition="cinema-npv"],[data-transition="cinema-library-npv"])::view-transition-old(main-view),
+html:is([data-transition="cinema-npv"],[data-transition="cinema-library-npv"])::view-transition-old(not-npv-panel-open){
+ display:none!important;
+}
+html[data-transition="cinema-npv"]::view-transition-old(left-sidebar-grid):only-child,
+html:is([data-transition="cinema-npv"],[data-transition="cinema-library-npv"])::view-transition-old(main-view):only-child,
+html:is([data-transition="cinema-npv"],[data-transition="cinema-library-npv"])::view-transition-old(not-npv-panel-open):only-child{
+ display:block!important;
 }
 
 /* NEVER let ViewTransition overlay block cursor hit-testing, hover, or clicks! */
@@ -342,17 +439,40 @@ html::view-transition-new(*){
 
 /* Motion & Liquid Glass View Transitions */
 @media(prefers-reduced-motion:no-preference){
- .CcRlyOo0u4fhd31I7iZq:hover{transform:translateY(-1px) scale(1.009)}
+ .CcRlyOo0u4fhd31I7iZq:hover{transform:translateY(-1.5px) scale(1.014)}
+ .CcRlyOo0u4fhd31I7iZq:active{transform:scale(.986)!important;transition-duration:90ms!important}
+ [data-testid="home-page"] .e-101111-legacy-box--interactive:not([aria-disabled="true"]):not([disabled]){
+  transition:transform 230ms cubic-bezier(.16,.92,.26,1.16)!important;
+ }
+ [data-testid="home-page"] .e-101111-legacy-box--interactive:not([aria-disabled="true"]):not([disabled]):hover{
+  transform:translateY(-1.5px) scale(1.008);
+ }
+ [data-testid="home-page"] .e-101111-legacy-box--interactive:not([aria-disabled="true"]):not([disabled]):active{
+  transform:scale(.988)!important;transition-duration:90ms!important;
+ }
+ .e-101111-legacy-box--interactive:not(.e-101111-legacy-box--contrasting)::after{
+  transform:scale(.968,.93);
+  transition:background-color 180ms ease-out,box-shadow 210ms ease-out,transform 240ms cubic-bezier(.16,.94,.26,1.18),inset 200ms cubic-bezier(.16,.9,.26,1.12)!important;
+ }
+ .e-101111-legacy-box--interactive:not(.e-101111-legacy-box--contrasting):hover::after{
+  transform:scale(1);
+ }
+ .e-101111-legacy-box--interactive:not(.e-101111-legacy-box--contrasting):active::after{
+  transform:scale(.986);transition-duration:85ms!important;
+ }
+ .e-101111-list-row--interactive,.iO1nWrndFrd3tfsctZuX,._SQhMlB19pObg9TDyK4g{
+  transition:background-color 175ms ease-out,box-shadow 200ms ease-out,transform 210ms cubic-bezier(.16,.92,.26,1.14)!important;
+ }
+ .e-101111-list-row--interactive:active,.iO1nWrndFrd3tfsctZuX:active,._SQhMlB19pObg9TDyK4g:active{
+  transform:scale(.99);transition-duration:85ms!important;
+ }
  #glassLights button:hover:before{transform:scale(1.15)}
  .CcRlyOo0u4fhd31I7iZq,.Ho539Cb0LwVdYEIDfHCW button:not(:active),#glassLights button:not(:active)::before{
-  transition:transform 190ms cubic-bezier(.19,.82,.28,1.06),background-color 145ms ease-out,box-shadow 155ms ease-out!important
+  transition:transform 210ms cubic-bezier(.16,.92,.26,1.16),background-color 165ms ease-out,box-shadow 190ms ease-out!important
  }
- .CcRlyOo0u4fhd31I7iZq:hover{transition-duration:135ms,110ms,115ms!important}
- [data-testid=tracklist-row],[role=menuitem],.ATzSlFakPhgCcp6m2wgQ [role=option]{
-  transition:background-color 145ms ease-out,box-shadow 145ms ease-out!important
- }
- [data-testid=tracklist-row]:hover,[role=menuitem]:hover,.ATzSlFakPhgCcp6m2wgQ [role=option]:is(:hover,[aria-selected=true]){
-  background:#eff7ff1c!important;transition-duration:100ms!important
+ .CcRlyOo0u4fhd31I7iZq:hover{transition-duration:185ms,140ms,165ms!important}
+ [data-testid=tracklist-row],[role=menuitem],.ATzSlFakPhgCcp6m2wgQ [role=option],.e-101111-dropdown-link,.e-101111-legacy-chip__inner{
+  transition:background-color 160ms ease-out,box-shadow 180ms ease-out,transform 190ms cubic-bezier(.16,.9,.26,1.12)!important
  }
  [data-testid=control-button-playpause],#glassMenu{transition:transform .19s cubic-bezier(.2,1.5,.4,1)}
  :is([data-testid=control-button-playpause],#glassMenu,.Ho539Cb0LwVdYEIDfHCW button):active,

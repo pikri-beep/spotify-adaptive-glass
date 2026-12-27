@@ -20,11 +20,12 @@
 
 ## Yang baru di V6.3.1
 
-- **Liquid Glass Fluid Morph**: Buka-tutup Library memakai fisika *coupled spring-damper* kaca cair — sisi tengah meluncur dan menggembung lembut lalu surut tenang saat dibuka, dan tersedot cekung saat ditutup, dengan pembalikan arah mulus di tengah gerak.
+- **Liquid Glass Fluid Morph & Home anti-jitter**: Buka-tutup Library memakai fisika *coupled spring-damper* kaca cair — sisi tengah meluncur dan menggembung lembut lalu surut tenang saat dibuka, dan tersedot cekung saat ditutup, dengan pembalikan arah mulus di tengah gerak; panel Home di tengah tetap stabil tanpa goyang (*jitter*) saat kolom kartu menyesuaikan ulang.
+- **Hover Liquid Frosted Glass yang lebih cair**: Saat kursor diarahkan ke baris Library, antrean Queue, pintasan & kartu Home, baris tracklist, chip, atau menu, muncul lensa kaca cair yang lebih blur dan jenuh dari latar belakang (`blur(30px)`) lengkap dengan kilau *caustic* melingkar yang meluncur mengikuti kursor serta tepi Fresnel atas-putih/bawah-aqua — tampil hanya saat `:hover` sehingga tampilan diam tetap 100% sama.
 - **Mikro-animasi cahaya kaca**: Cahaya tepi Fresnel tumbuh lembut dari puncak lengkungan lalu menyapu ke atas-bawah menyatu sempurna dengan rim diam (tanpa kedip), ditemani *hover spotlight micro-glide* yang meluncur halus mengikuti kursor serta sapuan rim pada mode Library lebar.
 - **Liquid Origin Ripple saat ganti lagu**: Warna sampul album baru memancar keluar secara radial organik dari posisi sampul lagu di kiri-bawah dock, diikuti cincin refraksi kaca tipis, sapuan kilau rim beruntun antar panel, dan *droplet morph* pada sampul mini.
-- **Lyrics + Queue langsung menyesuaikan**: Saat panel Queue/antrean terbuka, tampilan Lyrics langsung pas di samping Queue sejak frame pertama tanpa sempat melebar dulu, dan latar belakang kaca blur pada Lyrics tetap aktif di semua mode (Queue, Expand, Fullscreen).
-- **Lebih ringan & kursor tetap responsif**: Latar belakang blur di-*pre-render* ke canvas GPU hemat memori, buffer animasi tetap tanpa realokasi VRAM saat buka-tutup cepat, dan lapisan View Transition tidak memblokir kursor maupun hover.
+- **Lyrics + Queue langsung pas & bebas kilatan gelap**: Saat panel Queue/antrean terbuka, tampilan Lyrics langsung pas di samping Queue sejak frame pertama, latar belakang kaca blur tetap aktif di semua mode (Queue, Expand, Fullscreen), dan transisi kembali dari Lyrics ke Home kini bebas efek layar kaca menumpuk gelap.
+- **Lebih ringan & kursor tetap responsif**: Latar belakang blur di-*pre-render* ke canvas GPU hemat memori, buffer animasi tetap tanpa realokasi VRAM saat buka-tutup cepat, *backdrop-filter* hover otomatis nonaktif saat transisi aktif, dan lapisan View Transition tidak memblokir kursor maupun hover.
 
 ## Pasang dengan agen AI
 
