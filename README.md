@@ -5,7 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="#cara-pasang"><strong>Cara pasang</strong></a> ·
+  <a href="#pasang-dengan-agen-ai"><strong>Pasang dengan agen AI</strong></a> ·
+  <a href="#cara-pasang">Pasang manual</a> ·
   <a href="#mode-lirik">Lihat mode lirik</a> ·
   <a href="#bantuan">Bantuan</a> ·
   <a href="#kembali-ke-spotify-bawaan">Hapus tema</a>
@@ -15,6 +16,40 @@
 
 > [!IMPORTANT]
 > V6 hanya mendukung **Spotify dari Microsoft Store** dengan versi paket **`1.314.3042.0`** (versi desktop `1.3.14.3042`). Cek dulu lewat langkah pertama di bawah. Kamu tidak perlu memasang Spicetify.
+
+## Pasang dengan agen AI
+
+Klik ikon salin di kanan atas kotak ini, lalu tempel ke agen AI yang bisa menjalankan perintah di PC Windows kamu. Kalau AI kamu hanya bisa mengobrol, gunakan [panduan manual](#cara-pasang) sambil mengikuti arahannya.
+
+```text
+Tolong pasang Adaptive Glass V6 untuk Spotify di PC Windows saya.
+Gunakan repo https://github.com/pikri-beep/spotify-adaptive-glass
+Jelaskan hasilnya dalam bahasa Indonesia yang mudah dipahami.
+
+1. Cek versi Spotify di Windows PowerShell dengan perintah ini.
+   (Get-AppxPackage -Name SpotifyAB.SpotifyMusic).Version
+   Lanjutkan hanya jika hasilnya 1.314.3042.0. Kalau kosong atau berbeda,
+   berhenti dan jelaskan alasannya. Jangan ganti versi Spotify saya.
+
+2. Unduh dan ekstrak ZIP dari cabang main repo tersebut ke folder baru.
+   Periksa README.md, Install.ps1, glass.js, dan glass.css sebelum memasang.
+   Jika folder tema atau pintasan Adaptive Glass V6 sudah ada, jangan
+   menimpanya. Periksa dulu apakah tema sudah terpasang dan laporkan.
+
+3. Dari folder berisi Install.ps1, jalankan .\Install.ps1 di Windows
+   PowerShell sebagai pengguna biasa. Jangan ubah file Spotify asli
+   atau pengaturan keamanan Windows. Kalau gagal, berhenti dan jelaskan
+   pesan kesalahan serta langkah yang bisa saya ambil.
+
+4. Pastikan pintasan Adaptive Glass V6 di Desktop mengarah ke Spotify
+   dengan --app-directory yang menunjuk ke %LOCALAPPDATA%\AdaptiveGlass-V6.
+   Cek juga bahwa glass.css dan glass.js ada di subfolder xpui.
+   Beri tahu saya apa yang berhasil diverifikasi, cara membuka tema,
+   dan cara kembali ke Spotify bawaan. Jangan tutup Spotify tanpa izin.
+
+Kalau kamu tidak bisa mengakses PC saya, pandu saya satu langkah
+setiap kali dan tunggu hasilnya sebelum melanjutkan.
+```
 
 ## Cara pasang
 
