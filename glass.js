@@ -528,17 +528,34 @@ function refreshPanels(){
  },700);
 })();
 
-// Scroll header backdrop
+// Scroll header progressive water-blur backdrop (Home/Playlist + Right Sidebar NPV/Queue)
 ;(()=>{
  document.addEventListener('scroll',e=>{
-  const view=e.target.closest?.('.R1kU6b2KxZc8FWfbYf3m');
-  if(!view)return;
-  const bar=view.querySelector('.OeQr9Kgv_77LWAFpdeNl');
-  if(!bar)return;
-  const scrolled=e.target.scrollTop>110;
-  if(bar.classList.contains('ag-scrolled')===scrolled)return;
-  if(e.target.clientWidth<view.clientWidth*.8||e.target.clientHeight<200)return;
-  bar.classList.toggle('ag-scrolled',scrolled);
+  const t=e.target;
+  if(!(t instanceof Element))return;
+  const view=t.closest?.('.R1kU6b2KxZc8FWfbYf3m');
+  if(view){
+   const bar=view.querySelector('.OeQr9Kgv_77LWAFpdeNl');
+   if(!bar)return;
+   if(t.clientWidth<view.clientWidth*.8||t.clientHeight<200)return;
+   const sc=Math.max(0,Math.min(1,(t.scrollTop-16)/64));
+   const scrolled=sc>0.02;
+   if(scrolled)bar.style.setProperty('--ag-sc',sc.toFixed(3));
+   else bar.style.removeProperty('--ag-sc');
+   if(bar.classList.contains('ag-scrolled')!==scrolled)bar.classList.toggle('ag-scrolled',scrolled);
+   return;
+  }
+  const rp=t.closest?.('.s8fIIxwITjOk1aFOxhPv');
+  if(rp){
+   const hdr=rp.querySelector('._qEwikUlZSIdhG1eHl6y');
+   if(!hdr)return;
+   if(t.clientWidth<rp.clientWidth*.6||t.clientHeight<160)return;
+   const sc=Math.max(0,Math.min(1,t.scrollTop/44));
+   const scrolled=sc>0.02;
+   if(scrolled)hdr.style.setProperty('--ag-sc',sc.toFixed(3));
+   else hdr.style.removeProperty('--ag-sc');
+   if(hdr.classList.contains('ag-scrolled')!==scrolled)hdr.classList.toggle('ag-scrolled',scrolled);
+  }
  },true);
 })();
 
@@ -557,17 +574,32 @@ function refreshPanels(){
  const liqSel='.e-101111-legacy-box--interactive,.e-101111-list-row--interactive,.iO1nWrndFrd3tfsctZuX,._SQhMlB19pObg9TDyK4g,[data-testid="tracklist-row"],.CcRlyOo0u4fhd31I7iZq,[role="menuitem"],.ATzSlFakPhgCcp6m2wgQ [role="option"],.e-101111-dropdown-link,.e-101111-legacy-chip';
  let glideRaf=0,lastClientX=0,lastClientY=0,left=0,active=null,activeHost=null,currX=0,targetX=0;
  let liqEl=null,liqLeft=0,liqTop=0,liqW=1,liqH=1,liqX=50,liqY=50,liqTX=50,liqTY=50;
- function clearLiqHover(){
+ const liqClean=new WeakMap();
+ function clearLiqHover(immediate){
   if(!liqEl)return;
-  liqEl.style.removeProperty('--hx');
-  liqEl.style.removeProperty('--hy');
+  const old=liqEl;
   liqEl=null;
+  clearTimeout(liqClean.get(old));
+  if(immediate){
+   old.classList.remove('ag-lh');
+   old.style.removeProperty('--hx');
+   old.style.removeProperty('--hy');
+   liqClean.delete(old);
+   return;
+  }
+  // Keep .ag-lh & --hx/--hy alive during the 440ms dissolve-out so the mist & blur fade out right where the cursor left!
+  liqClean.set(old,setTimeout(()=>{
+   old.classList.remove('ag-lh');
+   old.style.removeProperty('--hx');
+   old.style.removeProperty('--hy');
+   liqClean.delete(old);
+  },480));
  }
  function stepGlide(){
   glideRaf=0;
   if(__agMoving||document.hidden){
    active?.classList.remove('ag-rim-gliding');
-   clearLiqHover();
+   clearLiqHover(true);
    return;
   }
   let more=false;
@@ -588,13 +620,13 @@ function refreshPanels(){
    if(Math.abs(dx)<0.35&&Math.abs(dy)<0.35){
     liqX=liqTX;liqY=liqTY;
    }else{
-    liqX+=dx*0.28;liqY+=dy*0.28;
+    liqX+=dx*0.20;liqY+=dy*0.20;
     more=true;
    }
    liqEl.style.setProperty('--hx',liqX.toFixed(1)+'%');
    liqEl.style.setProperty('--hy',liqY.toFixed(1)+'%');
   }else if(liqEl){
-   clearLiqHover();
+   clearLiqHover(true);
   }
   if(more)glideRaf=requestAnimationFrame(stepGlide);
  }
@@ -630,10 +662,12 @@ function refreshPanels(){
   if(!item){
    clearLiqHover();
   }else if(item!==liqEl){
-   clearLiqHover();
+   clearLiqHover(false);
+   clearTimeout(liqClean.get(item));liqClean.delete(item);
    const r=item.getBoundingClientRect();
    if(r.width>8&&r.height>8){
     liqEl=item;liqLeft=r.left;liqTop=r.top;liqW=r.width;liqH=r.height;
+    liqEl.classList.add('ag-lh');
     liqX=liqTX=Math.max(4,Math.min(96,((e.clientX-liqLeft)/liqW)*100));
     liqY=liqTY=Math.max(4,Math.min(96,((e.clientY-liqTop)/liqH)*100));
     liqEl.style.setProperty('--hx',liqX.toFixed(1)+'%');
@@ -646,9 +680,9 @@ function refreshPanels(){
   }
   if(needRaf&&!glideRaf)glideRaf=requestAnimationFrame(stepGlide);
  },{passive:true});
- document.addEventListener('pointerleave',()=>{clearLiqHover()});
- document.addEventListener('scroll',()=>{if(liqEl)clearLiqHover()},{capture:true,passive:true});
- window.addEventListener('resize',()=>{active=null;activeHost=null;clearLiqHover()});
+ document.addEventListener('pointerleave',()=>{clearLiqHover(false)});
+ document.addEventListener('scroll',()=>{if(liqEl)clearLiqHover(true)},{capture:true,passive:true});
+ window.addEventListener('resize',()=>{active=null;activeHost=null;clearLiqHover(true)});
 
  const start=()=>{
   const root=document.querySelector('.LiEjwLua6RNBCvlysAT2');
@@ -669,7 +703,7 @@ function refreshPanels(){
   const bgCtx=fxBg.getContext('2d'),rimCtx=fxRim.getContext('2d');
 
   const fluid={
-   raf:0,active:false,lastT:0,tElapsed:0,
+   raf:0,active:false,lastT:0,t0:0,tElapsed:0,
    xCenter:0,vCenter:0,
    xCorner:0,vCorner:0,
    targetW:0,startW:0,dir:1,
@@ -714,7 +748,7 @@ function refreshPanels(){
   function stop(){
    for(const a of moving.values())a.cancel();
    moving.clear();
-   clearLiqHover();
+   clearLiqHover(true);
    resetFluidDOM();
   }
 
@@ -1002,7 +1036,7 @@ function refreshPanels(){
    const velNorm=Math.min(1,(Math.abs(fluid.vCenter)+Math.abs(fluid.vCorner))/1250);
    drawUnifiedLiquidGlass(fluid.xCorner,xTipRel,fluid.sideH,xTipRel-fluid.xCorner,velNorm,fluid.expanding);
 
-   const done=(fluid.tElapsed>0.12)&&Math.abs(target-fluid.xCenter)<0.4&&Math.abs(target-fluid.xCorner)<0.4&&Math.abs(fluid.vCenter)<6&&Math.abs(fluid.vCorner)<6;
+   const done=(now-fluid.t0>720)||((fluid.tElapsed>0.12)&&Math.abs(target-fluid.xCenter)<0.4&&Math.abs(target-fluid.xCorner)<0.4&&Math.abs(fluid.vCenter)<6&&Math.abs(fluid.vCorner)<6);
    if(done){
     resetFluidDOM();
     return;
@@ -1033,8 +1067,9 @@ function refreshPanels(){
    // WRITES ONLY AFTER ALL READS!
    if(fluid.raf){cancelAnimationFrame(fluid.raf);fluid.raf=0}
    if(fluid.homeAnim){fluid.homeAnim.cancel();fluid.homeAnim=null}
-   clearLiqHover();
+   clearLiqHover(true);
    fluid.active=true;
+   fluid.t0=performance.now();
    fluid.tElapsed=0;
    __agMoving=true;
    fluid.dir=dir;
@@ -1088,12 +1123,12 @@ function refreshPanels(){
    view.classList.add('ag-home-reflow');
    const homeInner=view.querySelector('.main-view-container');
    if(homeInner&&!fluid.covered&&!still.matches&&!document.hidden){
-    const dx=(expanding?-10:10)*dir;
+    const dx=(expanding?-7:7)*dir;
     const ha=homeInner.animate([
-     {opacity:.78,transform:`translate3d(${dx}px,0,0)`},
-     {opacity:.93,transform:`translate3d(${(dx*0.32).toFixed(1)}px,0,0)`,offset:.42},
+     {opacity:.88,transform:`translate3d(${dx}px,0,0)`},
+     {opacity:.96,transform:`translate3d(${(dx*0.28).toFixed(1)}px,0,0)`,offset:.45},
      {opacity:1,transform:'translate3d(0,0,0)'}
-    ],{id:'ag-home-settle',duration:expanding?285:265,easing:'cubic-bezier(.16,.88,.28,1)'});
+    ],{id:'ag-home-settle',duration:expanding?320:295,easing:'cubic-bezier(.22,1,.36,1)'});
     fluid.homeAnim=ha;
     ha.onfinish=ha.oncancel=()=>{if(fluid.homeAnim===ha)fluid.homeAnim=null};
    }
