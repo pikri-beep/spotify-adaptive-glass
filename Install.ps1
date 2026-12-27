@@ -3,8 +3,8 @@ $ErrorActionPreference='Stop'
 $package=Get-AppxPackage -Name SpotifyAB.SpotifyMusic | Select-Object -First 1
 if(!$package -or $package.Version -ne '1.314.3042.0'){throw 'Only Spotify Microsoft Store 1.314.3042.0 is supported.'}
 $exe=(Get-Command Spotify.exe -CommandType Application).Source
-$target=Join-Path $env:LOCALAPPDATA 'AdaptiveGlass-V6'
-$shortcut=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Adaptive Glass V6.lnk'
+$target=Join-Path $env:LOCALAPPDATA 'AdaptiveGlass-V6.3.1'
+$shortcut=Join-Path ([Environment]::GetFolderPath('Desktop')) 'Adaptive Glass V6.3.1.lnk'
 if($CheckOnly){$target=Join-Path $env:TEMP ('AdaptiveGlass-check-'+[guid]::NewGuid())}
 if((Test-Path $target) -or (!$CheckOnly -and (Test-Path $shortcut))){throw 'Installation already exists. Move the previous copy before installing.'}
 foreach($name in 'xpui','login'){
@@ -26,5 +26,4 @@ $link.TargetPath=$exe
 $link.Arguments='--app-directory="'+$target+'"'
 $link.IconLocation=(Join-Path $package.InstallLocation 'Spotify.exe')+',0'
 $link.Save()
-Write-Output 'Exit Spotify completely, then open Adaptive Glass V6 on the Desktop.'
-
+Write-Output 'Exit Spotify completely, then open Adaptive Glass V6.3.1 on the Desktop.'
